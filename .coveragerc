@@ -1,0 +1,21 @@
+[run]
+branch = true
+source = scientific_io_core, scientific_io_raster, scientific_io_capella, scientific_io_arrays, scientific_io_nga, scientific_io_nasa_airborne, scientific_io_nisar
+
+# Each package runs in its own subprocess; the other packages are intentionally
+# absent in that process. Their coverage is appended by their own test suites.
+disable_warnings = module-not-imported
+
+[report]
+show_missing = true
+precision = 2
+fail_under = 99
+
+[html]
+directory = coverage/html
+
+[xml]
+output = coverage/coverage.xml
+
+[json]
+output = coverage/coverage.json

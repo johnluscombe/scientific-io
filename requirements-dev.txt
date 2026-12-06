@@ -1,0 +1,5 @@
+build>=1.2,<2
+setuptools>=77
+wheel>=0.45
+ruff==0.17.6
+coverage>=7.6,<8
