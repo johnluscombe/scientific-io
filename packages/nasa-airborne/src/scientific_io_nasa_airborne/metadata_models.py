@@ -108,3 +108,21 @@ class UavsarMetadata(SummaryMetadata):
         default=None, metadata={"label": "processor version number"}
     )
     """Source summary field: processor version number."""
+
+
+@dataclass(frozen=True, kw_only=True, eq=False)
+class AirsarMetadata(SummaryMetadata):
+    """AIRSAR quantity descriptions with original header extensions."""
+
+    format_name: str | None = field(default=None, metadata={"label": "Format"})
+    """POLSAR or integrated TOPSAR source family."""
+
+    value_description: str | None = field(
+        default=None, metadata={"label": "Values"}
+    )
+    """Selected normalized power, Stokes element, or scalar quantity."""
+
+    source_file: str | None = field(
+        default=None, metadata={"label": "Source file"}
+    )
+    """Original source product filename."""
