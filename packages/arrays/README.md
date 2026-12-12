@@ -3,6 +3,52 @@
 Inspect raw binary, NPY/NPZ, MATLAB, HDF5 and CSV data without an application UI.
 Dense array access preserves the source's numerical values and ownership rules.
 
+## Installation
+
+Requires Python 3.12 or later. This coordinated 0.1.0 set is unreleased; these
+commands install a maintainer-provided or locally built wheel, not a promised
+public-registry package. Keep its matching scientific-io dependency wheels in the
+same directory:
+
+```sh
+python -m pip install --find-links /path/to/dist \
+    /path/to/dist/scientific_io_arrays-0.1.0-py3-none-any.whl
+```
+
+Pip resolves third-party dependencies through its configured indexes. See the
+[repository README](../../README.md) for building the complete set, and
+[release instructions](../../docs/releasing.md) for distribution checks.
+
+## Minimal NPY plane example
+
+This example creates its own small input; it does not need a vendor product:
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import numpy as np
+from scientific_io_arrays import ArrayConfiguration, ArrayReader
+
+with TemporaryDirectory() as directory:
+    source = Path(directory) / "measurement.npy"
+    np.save(source, np.arange(24, dtype="float32").reshape(4, 6))
+    configuration = ArrayConfiguration(
+        source=source,
+        format="npy",
+        shape=(4, 6),
+        row_axis=0,
+        column_axis=1,
+        indices=(0, 0),
+    )
+    reader = ArrayReader(configuration)
+    try:
+        values = reader.read(slice(1, 3), slice(2, 5))
+        print(values.shape)  # (2, 3)
+    finally:
+        reader.close()
+```
+
 ## Declared source models
 
 - `ArrayConfiguration`: source path, container, dimensions, plane and indices.
@@ -61,3 +107,17 @@ to declared models. Typed consumers can use dataclasses directly.
 application-specific marker fields. Nova's adapter retains its original saved
 descriptor and converts inspection results to JSON. Arbitrary source metadata
 and attribute dictionaries remain flexible.
+
+## Scope and memory limits
+
+Supported inputs are dense numeric arrays. Object/string arrays and unsupported
+structured layouts are rejected. NPY and supported HDF5 selections can use mapped
+or selected storage access; compressed NPZ, MATLAB or CSV paths may need to load a
+whole variable before a smaller plane is returned. Selecting a small display
+window is not a universal out-of-core guarantee.
+
+The caller must choose a dataset and dimensions explicitly. Raw binary additionally
+needs a known dtype, byte order, offset and shape. Inspection cannot infer an
+undocumented binary schema. Native inputs remain unchanged; general application
+editing/conversion workflows are outside this reader API. See
+[reader boundaries](../../docs/readers.md).
