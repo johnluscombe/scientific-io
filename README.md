@@ -1,8 +1,13 @@
 # scientific-io
 
+[![Python: 3.12, 3.13, 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](docs/releasing.md#2-prepare-a-clean-environment)
+
 Python source readers for scientific data, independent of Nova Imagery, Spectra
 Explorer, their SDKs, and GUI frameworks. Inspect what a product contains and read
 selected numerical samples in their original source coordinates.
+
+Supported Python versions are **3.12, 3.13 and 3.14**. The configured CI matrix
+covers all three versions; Python 3.15 is currently excluded.
 
 ## Packages
 
@@ -22,17 +27,16 @@ Rasterio/GDAL, Pillow, SarPy and SARkit. Listed families describe implemented
 readers, not complete coverage of every revision or encoding in a specification.
 See [reader APIs and limitations](docs/readers.md).
 
-## Release status and installation
+## Installation
 
-All seven distributions currently use **0.1.0** and remain unreleased. Public
-registry names have not been reserved or verified. The package metadata declares
+All seven distributions use the coordinated version **0.1.0**. The package
+metadata declares
 `LicenseRef-Proprietary`; distribution terms must be finalized before publication.
 No license grant is implied by these development instructions.
 
-Use Python 3.12 or later in a virtual environment. Until a registry release is
-available, obtain the complete matching wheel set from the maintainer or build
-it locally. Install only the reader family you need, with the other scientific-io
-wheels available for its pinned dependencies:
+Use Python 3.12, 3.13 or 3.14 in a virtual environment. Download the matching
+wheel set or build it locally. Install only the reader family you need, with the
+other scientific-io wheels available for its pinned dependencies:
 
 ```sh
 python -m pip install --find-links /path/to/scientific-io/dist \
@@ -102,8 +106,8 @@ python -m coverage json
 Open `coverage/html/index.html` for the detailed report. Coverage includes all seven
 installed packages and enforces a 99% combined statement/branch floor. Coverage is
 an implementation test metric, not a percentage of format-specification support.
-CI is configured for Linux, macOS and Windows on Python 3.12 and 3.14; a local run
-only verifies its own platform/interpreter. The matrix is not a claim that every
+CI is configured for Linux, macOS and Windows on Python 3.12, 3.13 and 3.14;
+a local run only verifies its own platform/interpreter. The matrix is not a claim that every
 supported Python version has been tested.
 
 Editable installs are useful during development, but release validation should

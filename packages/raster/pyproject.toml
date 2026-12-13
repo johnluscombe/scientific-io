@@ -7,7 +7,7 @@ name = "scientific-io-raster"
 version = "0.1.0"
 description = "Windowed raster data access and coordinates"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 license = "LicenseRef-Proprietary"
 dependencies = ["scientific-io-core==0.1.0", "rasterio>=1.4,<2", "Pillow>=10"]
 

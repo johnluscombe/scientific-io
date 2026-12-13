@@ -7,7 +7,7 @@ name = "scientific-io-capella"
 version = "0.1.0"
 description = "Native Capella SLC and detected product readers"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 license = "LicenseRef-Proprietary"
 dependencies = ["scientific-io-core==0.1.0", "scientific-io-raster==0.1.0"]
 

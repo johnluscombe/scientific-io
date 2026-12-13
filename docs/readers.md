@@ -1,7 +1,7 @@
 # Reader APIs and support boundaries
 
 Family APIs preserve source semantics. They are not interchangeable implementations
-of one universal file browser. All distributions currently use unreleased 0.1.0.
+of one universal file browser. All distributions use the coordinated version 0.1.0.
 
 ## Entry points
 

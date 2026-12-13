@@ -1,10 +1,11 @@
 # Change notes
 
-## 0.1.0 — Unreleased
+## Unreleased
 
-Initial coordinated release candidate for seven application-independent Python
-distributions. This version has not been published; the date and distribution
-terms remain release decisions.
+## 0.1.0
+
+Initial coordinated release of seven application-independent Python
+distributions.
 
 ### Source readers
 
@@ -32,7 +33,7 @@ terms remain release decisions.
 ### Validation and known scope
 
 - Installed-wheel tests, synthetic product fixtures, Ruff and a CI matrix for
-  Linux/macOS/Windows on Python 3.12 and 3.14.
+  Linux/macOS/Windows on Python 3.12, 3.13 and 3.14.
 - Statement/branch coverage reporting with a configured 99% combined floor.
 - Family APIs remain different; a universal hierarchical browsing/writing API is
   not part of this release. Supported product families do not imply exhaustive

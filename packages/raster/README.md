@@ -6,10 +6,8 @@ invalid-sample masks and conservative coordinates.
 
 ## Installation
 
-Requires Python 3.12 or later. This coordinated 0.1.0 set is unreleased; these
-commands install a maintainer-provided or locally built wheel, not a promised
-public-registry package. Keep its matching scientific-io dependency wheels in the
-same directory:
+Requires Python 3.12, 3.13 or 3.14. Install a downloaded or locally built wheel
+and keep its matching scientific-io dependency wheels in the same directory:
 
 ```sh
 python -m pip install --find-links /path/to/dist \

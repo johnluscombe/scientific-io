@@ -22,15 +22,12 @@ Before distributing a release, record:
 - The commit whose source will produce the artifacts. Release from a clean,
   reviewed checkout, not an application checkout's mutable wheel bundle.
 
-Keep `CHANGENOTES.md` unreleased until scope/version are finalized. At release
-cutting, replace the heading with the chosen version and actual release date.
-Add a new Unreleased section for subsequent work when appropriate.
+At release cutting, confirm the version heading in `CHANGENOTES.md` and add the
+actual release date. Keep an Unreleased section for subsequent changes.
 
 ## 2. Prepare a clean environment
 
-The project requires Python 3.12 or later. CI currently defines Python 3.12 and
-3.14 on Linux, macOS and Windows. Record which combinations actually passed;
-running this procedure on one Mac is not a replacement for all matrix results.
+The project supports Python 3.12, 3.13 and 3.14 (`>=3.12,<3.15`).
 
 From the repository root on macOS/Linux:
 
